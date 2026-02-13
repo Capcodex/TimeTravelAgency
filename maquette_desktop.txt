@@ -1,0 +1,18 @@
+┌──────────────────────────────────────────────────────────────┐
+│ Header: Logo | Destinations | Chat IA | Réserver            │
+├──────────────────────────────────────────────────────────────┤
+│ HERO (vidéo fond)                                            │
+│ "Voyagez à travers le temps"                                 │
+│ [Explorer les destinations]   [Parler à l'agent IA]          │
+├──────────────────────────────────────────────────────────────┤
+│ Section Destinations                                          │
+│ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐          │
+│ │ Paris 1889   │ │ Crétacé      │ │ Florence1504 │          │
+│ │ image + infos│ │ image + infos│ │ image + infos│          │
+│ │ [Voir plus]  │ │ [Voir plus]  │ │ [Voir plus]  │          │
+│ └──────────────┘ └──────────────┘ └──────────────┘          │
+├──────────────────────────────────────────────────────────────┤
+│ Bloc Chat IA (aperçu + bouton ouvrir chat)                  │
+├──────────────────────────────────────────────────────────────┤
+│ Footer: Réseaux | Contact | FAQ | Mentions                  │
+└──────────────────────────────────────────────────────────────┘

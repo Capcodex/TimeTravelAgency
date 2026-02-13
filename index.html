@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TimeTravel Agency</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-layer bg-layer-one"></div>
+  <div class="bg-layer bg-layer-two"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#hero">TimeTravel Agency</a>
+    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">Menu</button>
+    <nav class="site-nav" id="site-nav">
+      <a href="#destinations">Destinations</a>
+      <a href="#destination-detail">Fiche</a>
+      <a href="#planner">Personnaliser</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#booking">Reserver</a>
+      <a href="#chat-preview">Chat IA</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="images/Hero_Paris.png">
+        <source src="videos/video_paris.mp4" type="video/mp4">
+      </video>
+      <div class="hero-overlay"></div>
+      <p class="eyebrow">Voyage temporel premium</p>
+      <h1>Traversez les siecles en toute securite</h1>
+      <p class="hero-copy">
+        Explorez Paris 1889, survivez au Cretace et naviguez vers l'ere Viking
+        avec un accompagnement intelligent.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#destinations">Explorer les destinations</a>
+        <button class="btn btn-secondary" id="open-chat">Parler a l'agent IA</button>
+      </div>
+    </section>
+
+    <section id="destinations" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Nos epoques</p>
+        <h2>Choisissez votre porte temporelle</h2>
+      </div>
+      <div class="cards-grid reveal">
+        <article class="card" data-destination="paris-1889">
+          <img
+            class="card-image"
+            src="images/Hero_Paris.png"
+            alt="Paris 1889"
+            loading="lazy"
+            decoding="async"
+          >
+          <h3>Paris 1889</h3>
+          <p>Exposition universelle, Tour Eiffel naissante et elegance Belle Epoque.</p>
+          <ul>
+            <li>Risque: Faible</li>
+            <li>Budget: Moyen</li>
+          </ul>
+          <button class="btn btn-tertiary choose-destination">Choisir</button>
+        </article>
+        <article class="card" data-destination="cretaceous">
+          <img
+            class="card-image"
+            src="images/Hero_cretace.png"
+            alt="Cretace"
+            loading="lazy"
+            decoding="async"
+          >
+          <h3>Cretace</h3>
+          <p>Dinosaures geants, jungle sauvage et expedition scientifique extreme.</p>
+          <ul>
+            <li>Risque: Eleve</li>
+            <li>Budget: Eleve</li>
+          </ul>
+          <button class="btn btn-tertiary choose-destination">Choisir</button>
+        </article>
+        <article class="card" data-destination="viking-age">
+          <img
+            class="card-image"
+            src="images/Hero_Viking.png"
+            alt="Ere Viking"
+            loading="lazy"
+            decoding="async"
+          >
+          <h3>Ere Viking</h3>
+          <p>Longships, fjords et grands marches nordiques en pleine expansion.</p>
+          <ul>
+            <li>Risque: Moyen</li>
+            <li>Budget: Moyen</li>
+          </ul>
+          <button class="btn btn-tertiary choose-destination">Choisir</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="destination-detail" class="section detail reveal">
+      <div class="section-head">
+        <p class="eyebrow">Fiche destination</p>
+        <h2 id="detail-title">Selectionnez une destination</h2>
+      </div>
+      <p id="detail-summary">Cliquez sur une carte pour afficher la fiche complete.</p>
+      <div class="detail-grid">
+        <article class="detail-card">
+          <h3>Activites conseillees</h3>
+          <ul id="detail-activities"></ul>
+        </article>
+        <article class="detail-card">
+          <h3>Securite et equipement</h3>
+          <ul id="detail-safety"></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="planner" class="section planner">
+      <div class="section-head">
+        <p class="eyebrow">Assistant de planification</p>
+        <h2>Personnalisez votre voyage</h2>
+      </div>
+      <form id="preference-form" class="preference-form reveal">
+        <label>
+          Style
+          <select name="style" required>
+            <option value="">Selectionner</option>
+            <option value="culture">Culture</option>
+            <option value="aventure">Aventure</option>
+            <option value="mixte">Mixte</option>
+          </select>
+        </label>
+        <label>
+          Budget
+          <select name="budget" required>
+            <option value="">Selectionner</option>
+            <option value="low">Limite</option>
+            <option value="medium">Confort</option>
+            <option value="high">Premium</option>
+          </select>
+        </label>
+        <label>
+          Tolerance au risque
+          <select name="risk" required>
+            <option value="">Selectionner</option>
+            <option value="low">Faible</option>
+            <option value="medium">Moyenne</option>
+            <option value="high">Elevee</option>
+          </select>
+        </label>
+        <button class="btn btn-primary" type="submit">Generer une recommandation</button>
+      </form>
+      <div id="recommendation" class="recommendation" aria-live="polite"></div>
+    </section>
+
+    <section id="quiz" class="section quiz reveal">
+      <div class="section-head">
+        <p class="eyebrow">Quiz personnalise</p>
+        <h2>Trouvez votre destination ideale</h2>
+      </div>
+      <form id="quiz-form" class="quiz-form">
+        <fieldset>
+          <legend>1. Quel type d'experience recherchez-vous ?</legend>
+          <label><input type="radio" name="q1" value="paris-1889" required> Culturelle et artistique</label>
+          <label><input type="radio" name="q1" value="cretaceous"> Aventure et nature</label>
+          <label><input type="radio" name="q1" value="viking-age"> Elegance et raffinement</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Votre periode preferee ?</legend>
+          <label><input type="radio" name="q2" value="paris-1889" required> Histoire moderne (XIXe-XXe siecle)</label>
+          <label><input type="radio" name="q2" value="cretaceous"> Temps anciens et origines</label>
+          <label><input type="radio" name="q2" value="viking-age"> Renaissance et classicisme</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Vous preferez :</legend>
+          <label><input type="radio" name="q3" value="paris-1889" required> L'effervescence urbaine</label>
+          <label><input type="radio" name="q3" value="cretaceous"> La nature sauvage</label>
+          <label><input type="radio" name="q3" value="viking-age"> L'art et l'architecture</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>4. Votre activite ideale :</legend>
+          <label><input type="radio" name="q4" value="paris-1889" required> Visiter des monuments</label>
+          <label><input type="radio" name="q4" value="cretaceous"> Observer la faune</label>
+          <label><input type="radio" name="q4" value="viking-age"> Explorer des musees</label>
+        </fieldset>
+
+        <button class="btn btn-primary" type="submit">Voir ma recommandation</button>
+      </form>
+      <div id="quiz-result" class="quiz-result" aria-live="polite"></div>
+    </section>
+
+    <section id="booking" class="section reveal">
+      <div class="section-head">
+        <p class="eyebrow">Reservation</p>
+        <h2>Planifiez votre depart temporel</h2>
+      </div>
+      <form id="booking-form" class="booking-form">
+        <label>
+          Destination
+          <select name="destination" id="booking-destination" required>
+            <option value="">Selectionner</option>
+            <option value="paris-1889">Paris 1889</option>
+            <option value="cretaceous">Cretace</option>
+            <option value="viking-age">Ere Viking</option>
+          </select>
+        </label>
+        <label>
+          Date de depart
+          <input type="date" id="departure-date" name="date" required>
+        </label>
+        <label>
+          Voyageurs
+          <input type="number" name="travelers" min="1" max="8" required>
+        </label>
+        <button class="btn btn-primary" type="submit">Valider la reservation</button>
+      </form>
+      <p id="booking-result" class="booking-result" aria-live="polite"></p>
+    </section>
+
+    <section id="video-gallery" class="section reveal">
+      <div class="section-head">
+        <p class="eyebrow">Galerie video</p>
+        <h2>Apercus immersifs des epoques</h2>
+      </div>
+      <div class="video-grid">
+        <video controls preload="none" poster="images/Hero_Paris.png">
+          <source src="videos/video_paris.mp4" type="video/mp4">
+        </video>
+        <video controls preload="none" poster="images/Hero_cretace.png">
+          <source src="videos/video_cretace.mp4" type="video/mp4">
+        </video>
+        <video controls preload="none" poster="images/Hero_Viking.png">
+          <source src="videos/video_viking.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
+    <section id="chat-preview" class="section reveal">
+      <div class="section-head">
+        <p class="eyebrow">Agent conversationnel</p>
+        <h2>Questions rapides avant de partir</h2>
+      </div>
+      <p>
+        L'assistant IA repond aux FAQ, conseille une destination et vous guide
+        vers la reservation.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>TimeTravel Agency - Votre passeport vers l'histoire.</p>
+  </footer>
+
+  <aside class="chat-widget" id="chat-widget">
+    <button class="chat-toggle" id="chat-toggle" aria-expanded="false" aria-label="Ouvrir le chatbot">
+      <span class="chat-icon" aria-hidden="true"></span>
+    </button>
+    <div class="chat-panel" id="chat-panel" hidden>
+      <div class="chat-panel-head">
+        <p>Assistant TimeTravel Agency</p>
+      </div>
+      <div class="chat-log" id="chat-log"></div>
+      <form id="chat-form" class="chat-form">
+        <input id="chat-input" type="text" placeholder="Posez-moi vos questions sur les voyages temporels..." required>
+        <button type="submit">Envoyer</button>
+      </form>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>

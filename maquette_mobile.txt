@@ -1,0 +1,18 @@
+[Header]
+Logo + Burger
+
+[Hero vidéo]
+Titre
+CTA 1
+CTA 2
+
+[Destinations]
+Card 1
+Card 2
+Card 3
+
+[Chat IA]
+Bouton flottant
+
+[Footer]
+Liens essentiels

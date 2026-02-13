@@ -1,0 +1,9 @@
+{
+  "name": "timetravel-agency-webapp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Webapp interactive TimeTravel Agency avec chatbot OpenRouter",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

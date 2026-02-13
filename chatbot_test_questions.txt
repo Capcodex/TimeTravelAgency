@@ -1,0 +1,8 @@
+Questions types pour tester le chatbot (Exercice 3.1)
+
+1) Quelle destination me conseilles-tu si j'aime l'histoire et un voyage plutot calme ?
+2) Quels sont vos prix pour Paris 1889, le Cretace et l'ere Viking ?
+3) Je veux de l'aventure mais je ne veux pas un risque trop eleve, que choisir ?
+4) Quelles sont vos conditions d'annulation et votre assurance ?
+5) Je pensais a Florence 1504, c'est possible ?
+6) J'ai un budget de 4 000 EUR et je voyage en couple, quel plan recommandes-tu ?
